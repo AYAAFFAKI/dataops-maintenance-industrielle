@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Connexion – Maintenance Prédictive{% endblock %}
+{% block contenu_invite %}
+<section class="carte carte-connexion" aria-labelledby="titre-connexion">
+    <p class="sur-titre">Pipeline DataOps</p>
+    <h1 id="titre-connexion">Maintenance Prédictive</h1>
+    <p>Connectez-vous pour accéder à l'application.</p>
+    {% if erreur %}
+    <p class="message-erreur" role="alert">{{ erreur }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('connexion') }}">
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+        <div class="champ">
+            <label for="nom_utilisateur">Nom d'utilisateur</label>
+            <input id="nom_utilisateur" name="nom_utilisateur" type="text" autocomplete="username" required maxlength="64">
+        </div>
+        <div class="champ">
+            <label for="mot_de_passe">Mot de passe</label>
+            <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit">Se connecter</button>
+    </form>
+</section>
+{% endblock %}
