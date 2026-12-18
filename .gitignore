@@ -1,0 +1,15 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+data/db/*.db
+data/db/*.db-shm
+data/db/*.db-wal
+data/bronze/*
+data/landing/*
+data/staging/*
+data/silver/*
+data/gold/*
+data/output/*
+data/quarantine/*
+!data/**/.gitkeep
