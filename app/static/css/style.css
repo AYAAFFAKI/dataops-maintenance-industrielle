@@ -1,0 +1,669 @@
+/* Maintenance Prédictive – Pipeline DataOps : thème « industrie / capteurs ». */
+
+:root {
+  --fond: #eef1f4;
+  --carte: #ffffff;
+  --texte: #1c2833;
+  --menu: #1c2833;
+  --primaire: #2f6f9f;
+  --donnees: #1fa3a3;
+  --ok: #3aa655;
+  --attention: #f5a623;
+  --erreur: #d64545;
+  --quarantaine: #7e57c2;
+  --gris: #8a94a0;
+  --gris-clair: #c5cdd5;
+  --bordure: #d8dee4;
+  --ombre: 0 2px 6px rgba(28, 40, 51, 0.12);
+  --largeur-menu: 230px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.45;
+}
+
+code, pre, .numerique, .identifiant, .logs, .monospace {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---------- Structure générale ---------- */
+
+.corps-application {
+  display: flex;
+  min-height: 100vh;
+}
+
+.menu-lateral {
+  width: var(--largeur-menu);
+  background: var(--menu);
+  color: #eef1f4;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.menu-lateral .identite {
+  padding: 1.1rem 1rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-lateral .identite .sur-titre {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--donnees);
+}
+
+.menu-lateral .identite h1 {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0;
+  flex-grow: 1;
+}
+
+.menu-lateral nav a {
+  color: #d5dde4;
+  text-decoration: none;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-left: 3px solid transparent;
+}
+
+.menu-lateral nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.menu-lateral nav a.actif {
+  background: rgba(31, 163, 163, 0.18);
+  border-left-color: var(--donnees);
+  color: #ffffff;
+}
+
+.menu-lateral .pied-menu {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+.menu-lateral .pied-menu .nom-utilisateur {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.badge-non-lues {
+  margin-left: auto;
+  background: var(--erreur);
+  color: #ffffff;
+  border-radius: 999px;
+  min-width: 1.4rem;
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.4rem;
+  font-weight: 700;
+}
+
+.badge-non-lues[hidden] {
+  display: none;
+}
+
+.contenu {
+  flex-grow: 1;
+  padding: 1.4rem 1.6rem 2.5rem;
+  min-width: 0;
+}
+
+.contenu > h2 {
+  margin-top: 0;
+}
+
+/* ---------- Connexion ---------- */
+
+.page-connexion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.carte-connexion {
+  max-width: 420px;
+  width: 100%;
+}
+
+.carte-connexion h1 {
+  font-size: 1.3rem;
+  margin: 0 0 0.2rem;
+}
+
+.carte-connexion .sur-titre {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primaire);
+}
+
+/* ---------- Cartes et composants ---------- */
+
+.carte {
+  background: var(--carte);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.champ {
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.champ label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, select, textarea {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--texte);
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 1px;
+}
+
+button, .bouton {
+  font: inherit;
+  background: var(--primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  background: var(--gris);
+  cursor: not-allowed;
+}
+
+.bouton-secondaire {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentcolor;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.bouton-discret {
+  background: transparent;
+  color: var(--primaire);
+  border: 1px solid var(--bordure);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.message-erreur {
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.message-info {
+  color: var(--primaire);
+}
+
+.etat-vide {
+  background: var(--carte);
+  border: 1px dashed var(--gris-clair);
+  border-radius: 10px;
+  color: var(--gris);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Badges d'état partagés ---------- */
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.12rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-succes, .badge-reussie, .badge-ACTIVE {
+  background: rgba(58, 166, 85, 0.15);
+  color: var(--ok);
+}
+
+.badge-echec, .badge-echouee, .badge-erreur {
+  background: rgba(214, 69, 69, 0.15);
+  color: var(--erreur);
+}
+
+.badge-en_cours {
+  background: rgba(47, 111, 159, 0.15);
+  color: var(--primaire);
+}
+
+.badge-reessai {
+  background: rgba(245, 166, 35, 0.18);
+  color: #b07509;
+}
+
+.badge-succes_hors_sla, .badge-quarantaine, .badge-alerte {
+  background: rgba(126, 87, 194, 0.15);
+  color: var(--quarantaine);
+}
+
+.badge-en_attente, .badge-ignoree, .badge-info {
+  background: rgba(138, 148, 160, 0.18);
+  color: var(--gris);
+}
+
+/* ---------- Page Lancer ---------- */
+
+.pipeline-cartes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.carte-etape {
+  background: var(--carte);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  border-top: 5px solid var(--gris-clair);
+  padding: 0.8rem 0.9rem;
+  min-width: 150px;
+  flex: 1 1 150px;
+  max-width: 210px;
+  cursor: default;
+}
+
+.carte-etape h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.carte-etape .etat-etape {
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.carte-etape dl {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.5rem;
+}
+
+.carte-etape dt {
+  color: var(--gris);
+}
+
+.carte-etape dd {
+  margin: 0;
+  text-align: right;
+}
+
+.etape-en_attente { border-top-color: var(--gris); }
+.etape-en_cours { border-top-color: var(--primaire); animation: pulsation 1.6s ease-in-out infinite; }
+.etape-reussie { border-top-color: var(--ok); }
+.etape-echouee { border-top-color: var(--erreur); }
+.etape-reessai { border-top-color: var(--attention); }
+.etape-quarantaine { border-top-color: var(--quarantaine); }
+.etape-ignoree {
+  border-top-color: var(--gris-clair);
+  opacity: 0.65;
+}
+
+.etape-ignoree h3, .etape-ignoree .etat-etape {
+  text-decoration: line-through;
+}
+
+.etape-en_attente .etat-etape { color: var(--gris); }
+.etape-en_cours .etat-etape { color: var(--primaire); }
+.etape-reussie .etat-etape { color: var(--ok); }
+.etape-echouee .etat-etape { color: var(--erreur); }
+.etape-reessai .etat-etape { color: #b07509; }
+.etape-quarantaine .etat-etape { color: var(--quarantaine); }
+.etape-ignoree .etat-etape { color: var(--gris); }
+
+@keyframes pulsation {
+  0%, 100% { box-shadow: var(--ombre); }
+  50% { box-shadow: 0 2px 14px rgba(47, 111, 159, 0.45); }
+}
+
+.fleche-etape {
+  align-self: center;
+  color: var(--gris);
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.zone-quarantaine {
+  margin-left: 2rem;
+}
+
+.formulaire-lancement fieldset {
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+  padding: 0.8rem 1rem;
+}
+
+.formulaire-lancement legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0 0.4rem;
+}
+
+.champs-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.champs-mode .champ {
+  min-width: 180px;
+  margin-bottom: 0.3rem;
+}
+
+.statut-run-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Tableaux ---------- */
+
+.tableau-conteneur {
+  overflow-x: auto;
+  background: var(--carte);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+}
+
+table.tableau {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.tableau th, .tableau td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableau thead th {
+  background: #f7f9fa;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #566270;
+  position: sticky;
+  top: 0;
+}
+
+.tableau tbody tr:hover {
+  background: rgba(47, 111, 159, 0.05);
+}
+
+.tableau td.numerique, .tableau th.numerique {
+  text-align: right;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.tableau td.identifiant {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.tableau th.triable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.tableau th.triable:hover {
+  color: var(--primaire);
+}
+
+tr.ligne-cliquable {
+  cursor: pointer;
+}
+
+tr.ligne-selectionnee {
+  background: rgba(31, 163, 163, 0.12);
+}
+
+/* ---------- Filtres et pagination ---------- */
+
+.barre-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+  background: var(--carte);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.barre-filtres .champ {
+  margin-bottom: 0;
+  min-width: 140px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+
+.onglets-jeux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.onglets-jeux button {
+  background: var(--carte);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.onglets-jeux button.actif {
+  background: var(--donnees);
+  border-color: var(--donnees);
+  color: #ffffff;
+}
+
+.cellule-cause {
+  max-width: 480px;
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+}
+
+/* ---------- Notifications ---------- */
+
+.carte-notification {
+  border-left: 5px solid var(--gris);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.carte-notification.niveau-erreur { border-left-color: var(--erreur); }
+.carte-notification.niveau-alerte { border-left-color: var(--quarantaine); }
+.carte-notification.niveau-info { border-left-color: var(--primaire); }
+
+.carte-notification.non-lue {
+  background: #fbfdff;
+}
+
+.carte-notification h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.carte-notification .meta-notification {
+  font-size: 0.78rem;
+  color: var(--gris);
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.carte-notification p {
+  margin: 0.3rem 0 0;
+}
+
+.indicateur-non-lue {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--primaire);
+  margin-right: 0.3rem;
+}
+
+/* ---------- Logs et détail d'exécution ---------- */
+
+.logs {
+  background: #17202a;
+  color: #d5e0e8;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  font-size: 0.78rem;
+  overflow-x: auto;
+  max-height: 380px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.logs .ts {
+  color: var(--donnees);
+}
+
+.panneau-detail {
+  margin-top: 1rem;
+}
+
+/* ---------- Dashboard ---------- */
+
+.grille-graphiques {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.2rem;
+}
+
+.carte-graphique h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.carte-graphique .conteneur-canvas {
+  position: relative;
+  height: 300px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .corps-application {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  .menu-lateral nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.3rem;
+  }
+
+  .menu-lateral nav a {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .menu-lateral nav a.actif {
+    border-bottom-color: var(--donnees);
+  }
+
+  .menu-lateral .pied-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: space-between;
+  }
+
+  .menu-lateral .pied-menu .nom-utilisateur {
+    margin-bottom: 0;
+  }
+
+  .contenu {
+    padding: 1rem;
+  }
+}
