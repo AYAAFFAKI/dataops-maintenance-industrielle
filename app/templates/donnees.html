@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Données – Maintenance Prédictive{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/donnees.js') }}" defer></script>
+{% endblock %}
+{% block contenu %}
+<h2>Données</h2>
+<p>Consultation en lecture seule des jeux de données du pipeline.</p>
+
+<div class="onglets-jeux" id="onglets-jeux" role="tablist" aria-label="Jeux de données"></div>
+
+<form class="barre-filtres" id="barre-filtres" hidden></form>
+
+<div class="tableau-conteneur" id="conteneur-donnees" hidden>
+    <table class="tableau" id="tableau-donnees">
+        <thead id="entete-donnees"></thead>
+        <tbody id="corps-donnees"></tbody>
+    </table>
+</div>
+<div class="etat-vide" id="etat-vide-donnees">Choisissez un jeu de données ci-dessus.</div>
+
+<div class="pagination" id="pagination" hidden>
+    <button type="button" id="page-precedente" class="bouton-discret">← Précédent</button>
+    <span id="libelle-pagination" class="monospace"></span>
+    <button type="button" id="page-suivante" class="bouton-discret">Suivant →</button>
+</div>
+{% endblock %}
