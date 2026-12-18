@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}Maintenance Prédictive{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/commun.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+{% if utilisateur_actuel %}
+<div class="corps-application">
+    <aside class="menu-lateral">
+        <div class="identite">
+            <p class="sur-titre">Pipeline DataOps</p>
+            <h1>Maintenance Prédictive</h1>
+        </div>
+        <nav aria-label="Menu principal">
+            <a href="{{ url_for('lancer') }}"{% if page_active == 'lancer' %} class="actif"{% endif %}>Lancer</a>
+            <a href="{{ url_for('executions') }}"{% if page_active == 'executions' %} class="actif"{% endif %}>Exécutions</a>
+            <a href="{{ url_for('donnees') }}"{% if page_active == 'donnees' %} class="actif"{% endif %}>Données</a>
+            <a href="{{ url_for('notifications') }}"{% if page_active == 'notifications' %} class="actif"{% endif %}>Notifications
+                <span class="badge-non-lues" id="badge-non-lues"{% if not non_lues_menu %} hidden{% endif %}>{{ non_lues_menu }}</span>
+            </a>
+            <a href="{{ url_for('dashboard') }}"{% if page_active == 'dashboard' %} class="actif"{% endif %}>Dashboard</a>
+        </nav>
+        <div class="pied-menu">
+            <span class="nom-utilisateur">{{ utilisateur_actuel.nom }}</span>
+            <form method="post" action="{{ url_for('deconnexion') }}">
+                <button type="submit" class="bouton-secondaire">Se déconnecter</button>
+            </form>
+        </div>
+    </aside>
+    <main class="contenu">
+        {% block contenu %}{% endblock %}
+    </main>
+</div>
+{% else %}
+<main class="page-connexion">
+    {% block contenu_invite %}{% endblock %}
+</main>
+{% endif %}
+</body>
+</html>

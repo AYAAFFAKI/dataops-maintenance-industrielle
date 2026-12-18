@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Dashboard – Maintenance Prédictive{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
+{% block contenu %}
+<h2>Dashboard</h2>
+
+<div class="grille-graphiques" id="grille-graphiques">
+    <div class="etat-vide">Chargement des indicateurs…</div>
+</div>
+{% endblock %}
