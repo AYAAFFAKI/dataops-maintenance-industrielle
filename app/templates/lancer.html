@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block titre %}Lancer – Maintenance Prédictive{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lancer.js') }}" defer></script>
+{% endblock %}
+{% block contenu %}
+<h2>Lancer un run</h2>
+
+<section class="carte formulaire-lancement" aria-labelledby="titre-formulaire-lancement">
+    <h3 id="titre-formulaire-lancement">Mode d'exécution</h3>
+    <form id="formulaire-lancer">
+        <div class="champ">
+            <label for="mode">Mode</label>
+            <select id="mode" name="mode" required>
+                <option value="complete">Exécution complète</option>
+                <option value="backfill_dates">Recalculer le Gold sur une période</option>
+                <option value="backfill_manquants">Calculer les jours manquants</option>
+                <option value="reprocess_categorie">Retraiter une catégorie d'erreurs</option>
+                <option value="reprocess_fichier">Retraiter un fichier</option>
+            </select>
+        </div>
+
+        <fieldset id="parametres-backfill_dates" hidden>
+            <legend>Période à recalculer</legend>
+            <div class="champs-mode">
+                <div class="champ">
+                    <label for="date_debut">Date de début</label>
+                    <input id="date_debut" name="date_debut" type="date">
+                </div>
+                <div class="champ">
+                    <label for="date_fin">Date de fin</label>
+                    <input id="date_fin" name="date_fin" type="date">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset id="parametres-reprocess_categorie" hidden>
+            <legend>Catégorie de la quarantaine</legend>
+            <div class="champs-mode">
+                <div class="champ">
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie" name="categorie">
+                        {% for categorie in categories_quarantaine %}
+                        <option value="{{ categorie }}">{{ categorie }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% if not categories_quarantaine %}
+            <p class="message-info">La quarantaine est actuellement vide : aucune catégorie n'est disponible.</p>
+            {% endif %}
+        </fieldset>
+
+        <fieldset id="parametres-reprocess_fichier" hidden>
+            <legend>Fichier de la quarantaine</legend>
+            <div class="champs-mode">
+                <div class="champ">
+                    <label for="nom_fichier">Nom du fichier</label>
+                    <input id="nom_fichier" name="nom_fichier" type="text" placeholder="ex. mauvais.csv" autocomplete="off">
+                </div>
+                <div class="champ">
+                    <label for="sha256">ou empreinte SHA-256 (préfixe)</label>
+                    <input id="sha256" name="sha256" type="text" class="identifiant" placeholder="ex. 0ec9ae31" autocomplete="off" maxlength="64">
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit" id="bouton-lancer">Lancer</button>
+        <p class="message-erreur" id="erreur-lancement" role="alert" hidden></p>
+    </form>
+</section>
+
+<section aria-labelledby="titre-suivi">
+    <h3 id="titre-suivi">Suivi du run</h3>
+    <div class="carte">
+        <div class="statut-run-entete" id="statut-run-entete">
+            <span id="libelle-run">Aucun run sélectionné.</span>
+            <span id="badge-run"></span>
+            <span id="duree-run" class="monospace"></span>
+        </div>
+        <div class="pipeline-cartes" id="pipeline-cartes" aria-live="polite">
+            <div class="etat-vide">Lancez un run ou ouvrez cette page pendant une exécution pour voir les cartes d'étapes.</div>
+        </div>
+        <div class="zone-quarantaine" id="zone-quarantaine" hidden>
+            <div class="pipeline-cartes" id="cartes-quarantaine"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}Notifications – Maintenance Prédictive{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/notifications.js') }}" defer></script>
+{% endblock %}
+{% block contenu %}
+<h2>Notifications</h2>
+
+<div id="liste-notifications">
+    <div class="etat-vide">Chargement des notifications…</div>
+</div>
+{% endblock %}

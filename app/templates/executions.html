@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titre %}Exécutions – Maintenance Prédictive{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/executions.js') }}" defer></script>
+{% endblock %}
+{% block contenu %}
+<h2>Exécutions</h2>
+
+<div class="tableau-conteneur">
+    <table class="tableau" id="tableau-runs">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Mode</th>
+                <th>Utilisateur</th>
+                <th>Statut</th>
+                <th class="numerique">Durée (s)</th>
+                <th>SLA</th>
+            </tr>
+        </thead>
+        <tbody id="corps-runs">
+        </tbody>
+    </table>
+</div>
+<div class="etat-vide" id="etat-vide-runs" hidden>Aucune exécution enregistrée.</div>
+
+<section class="panneau-detail carte" id="panneau-detail" hidden aria-labelledby="titre-detail-run">
+    <h3 id="titre-detail-run">Détail du run</h3>
+    <div class="statut-run-entete">
+        <span id="detail-run-id" class="monospace"></span>
+        <span id="detail-run-badge"></span>
+    </div>
+    <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead>
+                <tr>
+                    <th>Étape</th>
+                    <th>État</th>
+                    <th>Début</th>
+                    <th class="numerique">Durée (s)</th>
+                    <th class="numerique">Tentatives</th>
+                    <th class="numerique">Lignes</th>
+                    <th>Erreur</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="corps-etapes">
+            </tbody>
+        </table>
+    </div>
+    <div id="zone-logs">
+        <h4 id="titre-logs" hidden>Logs de l'étape</h4>
+        <div class="logs" id="logs-etape" hidden></div>
+    </div>
+</section>
+{% endblock %}
